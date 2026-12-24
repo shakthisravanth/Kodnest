@@ -4,143 +4,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KodNest - Let's Build</title>
+    <title>KodNest — Application Features Guide</title>
+    <meta name="description" content="Explore every feature inside the KodNest learning platform with step-by-step guides and video walkthroughs.">
+    <link rel="icon" type="image/png" href="kodnest-favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="icon" type="image/png" href="kodnest-favicon.png">
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
-    <div class="logo-top-left">
-        <img src="kodnest-logo.webp" alt="KodNest Logo" class="main-logo">
-    </div>
+    <!-- Top Scroll Reading Progress Bar (visible on feature detail view) -->
+    <div class="read-progress" id="read-progress" aria-hidden="true"></div>
 
-    <main class="container">
+    <!-- Minimal Sticky Header -->
+    <header class="site-header" id="site-header">
+        <nav class="site-nav" aria-label="KodNest navigation">
+            <a href="#top" class="site-brand" id="brand-home" aria-label="KodNest Features Home">
+                <img src="kodnest-logo.webp" alt="KodNest" width="415" height="96" class="site-logo">
+            </a>
+
+            <div class="site-nav-actions">
+                <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Search features">
+                    <i data-lucide="search" aria-hidden="true"></i>
+                    <span class="cmd-trigger-text">Search features</span>
+                    <kbd class="cmd-kbd">⌘K</kbd>
+                </button>
+                <a href="https://app.kodnest.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ink nav-cta">
+                    <span>Open App</span>
+                    <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-shell" id="top">
+        <!-- HOME / DIRECTORY VIEW -->
         <div id="main-view">
-            <header class="hero">
-                <p class="subtitle">KodNest Application features</p>
-                <h1 class="title">The choice for the future</h1>
-                <p class="hero-desc">Your ultimate companion for your placement journey.</p>
-            </header>
+            <!-- Calm Editorial Hero -->
+            <section class="hero">
+                <div class="hero-backdrop" aria-hidden="true"></div>
+                <div class="hero-inner">
+                    <p class="hero-badge">APP FEATURE GUIDE</p>
 
-            <section class="grid" id="cards-grid">
+                    <h1 class="hero-title">
+                        Everything inside <span class="kn-wordmark">Kod<em>Nest</em></span>,<br class="hero-break">
+                        built for your future.
+                    </h1>
 
-                <div class="card" onclick="navigateTo('live classes')">
-                    <div class="card-icon"><i data-lucide="video"></i></div>
-                    <h3 class="card-title">Live Classes</h3>
-                    <div class="card-dot"></div>
+                    <p class="hero-desc">
+                        Your interactive handbook to every tool on the learning platform — watch walkthrough videos, learn daily workflows, and stay placement-ready.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#directory" class="btn-pill btn-ink btn-lg">
+                            <span>Explore features</span>
+                            <i data-lucide="arrow-down" aria-hidden="true"></i>
+                        </a>
+                        <button type="button" class="btn-pill btn-paper btn-lg" onclick="navigateTo('live classes')">
+                            <i data-lucide="play" aria-hidden="true"></i>
+                            <span>Start with Live Classes</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Directory -->
+            <section class="directory" id="directory">
+                <div class="directory-header">
+                    <div class="directory-title-group">
+                        <p class="section-eyebrow">EXPLORE THE PLATFORM</p>
+                        <h2 class="section-title">What do you want to master?</h2>
+                    </div>
+
+                    <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter features by category">
+                        <!-- Populated dynamically by navigation.js -->
+                    </div>
                 </div>
 
-                <div class="card" onclick="navigateTo('courses')">
-                    <div class="card-icon"><i data-lucide="book-open"></i></div>
-                    <h3 class="card-title">Courses</h3>
-                    <div class="card-dot"></div>
+                <div class="grid" id="cards-grid">
+                    <!-- Populated dynamically by navigation.js -->
                 </div>
+            </section>
 
-                <div class="card" onclick="navigateTo('recordings')">
-                    <div class="card-icon"><i data-lucide="play-circle"></i></div>
-                    <h3 class="card-title">Recordings</h3>
-                    <div class="card-dot"></div>
+            <!-- Slim Obsidian Contrast Strip -->
+            <section class="contrast-band" aria-label="Open KodNest App">
+                <div class="contrast-content">
+                    <h2 class="contrast-title">Ready to put this into <span class="serif-italic">practice?</span></h2>
+                    <p class="contrast-desc">Jump into the student portal to attend live classes, practice with BroKod, and track placements.</p>
                 </div>
-
-                <div class="card" onclick="navigateTo('practices')">
-                    <div class="card-icon"><i data-lucide="code-2"></i></div>
-                    <h3 class="card-title">Practices</h3>
-                    <div class="card-dot"></div>
+                <div class="contrast-actions">
+                    <a href="https://app.kodnest.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-yellow btn-lg">
+                        <span>Open app.kodnest.com</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                    </a>
                 </div>
-
-                <div class="card" onclick="navigateTo('BroKod')">
-                    <div class="card-icon"><i data-lucide="command"></i></div>
-                    <h3 class="card-title">BroKod</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('mentor connect')">
-                    <div class="card-icon"><i data-lucide="users"></i></div>
-                    <h3 class="card-title">Mentor Connect</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('placements')">
-                    <div class="card-icon"><i data-lucide="briefcase"></i></div>
-                    <h3 class="card-title">Placements</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('AI resume builder')">
-                    <div class="card-icon"><i data-lucide="file-text"></i></div>
-                    <h3 class="card-title">AI Resume Builder</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('mock interview')">
-                    <div class="card-icon"><i data-lucide="video"></i></div>
-                    <h3 class="card-title">Mock Interview</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('compiler')">
-                    <div class="card-icon"><i data-lucide="terminal"></i></div>
-                    <h3 class="card-title">Compiler</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('pending actions')">
-                    <div class="card-icon"><i data-lucide="clock"></i></div>
-                    <h3 class="card-title">Pending Actions</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('community')">
-                    <div class="card-icon"><i data-lucide="globe"></i></div>
-                    <h3 class="card-title">Community</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('attendance management')">
-                    <div class="card-icon"><i data-lucide="calendar-check"></i></div>
-                    <h3 class="card-title">Attendance Management</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('leave management')">
-                    <div class="card-icon"><i data-lucide="calendar-x"></i></div>
-                    <h3 class="card-title">Leave Management</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('user feedback')">
-                    <div class="card-icon"><i data-lucide="message-square"></i></div>
-                    <h3 class="card-title">User Feedback</h3>
-                    <div class="card-dot"></div>
-                </div>
-
-                <div class="card" onclick="navigateTo('certifications')">
-                    <div class="card-icon"><i data-lucide="award"></i></div>
-                    <h3 class="card-title">Certifications</h3>
-                    <div class="card-dot"></div>
-                </div>
-
             </section>
         </div>
 
+        <!-- FEATURE DETAIL VIEW -->
         <div id="sub-view" class="hidden">
-            <header class="sub-header">
-                <button onclick="goBack()" class="back-btn"><i data-lucide="arrow-left"></i> Back</button>
-                <div class="sub-header-content">
-                    <h1 class="title" id="sub-title">Page Content</h1>
+            <div class="sub-topbar">
+                <button type="button" onclick="goBack()" class="btn-pill btn-paper back-btn">
+                    <i data-lucide="arrow-left" aria-hidden="true"></i>
+                    <span>All features</span>
+                </button>
+
+                <div class="sub-mini-nav">
+                    <button type="button" class="mini-nav-btn" id="prev-mini-btn" aria-label="Previous feature">
+                        <i data-lucide="chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="mini-nav-btn" id="next-mini-btn" aria-label="Next feature">
+                        <i data-lucide="chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <header class="sub-hero">
+                <div class="sub-hero-icon" id="sub-icon"></div>
+                <div class="sub-hero-text">
+                    <div class="sub-meta-row">
+                        <span class="category-chip" id="sub-category">Learning</span>
+                        <span class="sub-read-time" id="sub-read-time">
+                            <i data-lucide="clock" aria-hidden="true"></i>
+                            <span>3 min read</span>
+                        </span>
+                    </div>
+                    <h1 class="sub-title" id="sub-title">Feature Guide</h1>
+                    <p class="sub-summary" id="sub-summary"></p>
                 </div>
             </header>
-            <div class="content-area">
-                <!-- Content injected via script.js -->
+
+            <div class="detail-layout">
+                <div class="detail-main">
+                    <div id="sub-video-container"></div>
+                    <article class="content-area" id="sub-content">
+                        <!-- Content injected via navigation.js -->
+                    </article>
+
+                    <!-- Prev / Next Feature Stepper -->
+                    <nav class="feature-stepper" id="feature-stepper" aria-label="Feature navigation">
+                        <!-- Populated dynamically -->
+                    </nav>
+                </div>
+
+                <aside class="detail-sidebar" aria-label="Guide navigation">
+                    <div class="sidebar-card">
+                        <p class="sidebar-heading">On this page</p>
+                        <nav class="toc-list" id="toc-list"></nav>
+                    </div>
+                </aside>
             </div>
         </div>
     </main>
+
+    <!-- Editorial Footer -->
+    <footer class="site-footer" aria-label="KodNest footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <a href="#top" class="footer-logo-link" id="footer-home" aria-label="KodNest home">
+                        <img src="kodnest-logo.webp" alt="KodNest" width="415" height="96" class="footer-logo">
+                    </a>
+                    <p class="footer-tagline">
+                        A Career Outcome Engine. Learn deeply, build real projects, and land your first tech role with confidence.
+                    </p>
+                </div>
+
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Categories</h3>
+                        <ul>
+                            <li><button type="button" class="footer-link" data-nav-category="Learning">Learning</button></li>
+                            <li><button type="button" class="footer-link" data-nav-category="Practice & AI">Practice &amp; AI</button></li>
+                            <li><button type="button" class="footer-link" data-nav-category="Career">Career</button></li>
+                            <li><button type="button" class="footer-link" data-nav-category="Workspace">Workspace</button></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Platform</h3>
+                        <ul>
+                            <li><a class="footer-link" href="https://app.kodnest.com" target="_blank" rel="noopener noreferrer">Student Portal ↗</a></li>
+                            <li><a class="footer-link" href="https://kodnest.com" target="_blank" rel="noopener noreferrer">KodNest Home ↗</a></li>
+                            <li><a class="footer-link" href="https://kodnest.com/jobs" target="_blank" rel="noopener noreferrer">Fresher Jobs ↗</a></li>
+                            <li><a class="footer-link" href="https://kodnest.com/placement-readiness" target="_blank" rel="noopener noreferrer">Readiness Test ↗</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3 class="footer-heading">Connect</h3>
+                        <ul>
+                            <li><a class="footer-link" href="https://www.youtube.com/@KodNest" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
+                            <li><a class="footer-link" href="https://www.instagram.com/kodnest" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+                            <li><a class="footer-link" href="https://www.facebook.com/kodnest/" target="_blank" rel="noopener noreferrer">Facebook ↗</a></li>
+                            <li><a class="footer-link" href="https://in.linkedin.com/company/kodnestoffice" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2026 <span class="kn-wordmark">Kod<em>Nest</em></span> Technologies Private Limited · Bengaluru
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Command Palette Modal (⌘K) -->
+    <div class="cmd-overlay hidden" id="cmd-overlay" role="dialog" aria-modal="true" aria-label="Search features">
+        <div class="cmd-backdrop" id="cmd-backdrop"></div>
+        <div class="cmd-modal">
+            <div class="cmd-input-row">
+                <i data-lucide="search" aria-hidden="true"></i>
+                <input
+                    type="text"
+                    id="cmd-input"
+                    placeholder="Jump to a feature (e.g. BroKod, Resume, Compiler)..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <kbd class="cmd-esc">ESC</kbd>
+            </div>
+            <div class="cmd-results" id="cmd-results" role="listbox"></div>
+            <div class="cmd-footer">
+                <span><kbd>↑↓</kbd> Navigate</span>
+                <span><kbd>↵</kbd> Open guide</span>
+                <span><kbd>Esc</kbd> Close</span>
+            </div>
+        </div>
+    </div>
 
     <script type="module" src="main.js"></script>
 </body>
