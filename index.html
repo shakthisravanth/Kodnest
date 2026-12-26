@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>KodNest — Application Features Guide</title>
     <meta name="description" content="Explore every feature inside the KodNest learning platform with step-by-step guides and video walkthroughs.">
     <link rel="icon" type="image/png" href="kodnest-favicon.png">
@@ -33,8 +33,8 @@
                     <span class="cmd-trigger-text">Search features</span>
                     <kbd class="cmd-kbd">⌘K</kbd>
                 </button>
-                <a href="https://app.kodnest.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ink nav-cta">
-                    <span>Open App</span>
+                <a href="https://app.kodnest.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ink nav-cta" aria-label="Open KodNest App">
+                    <span class="nav-cta-label">Open App</span>
                     <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                 </a>
             </div>
@@ -228,7 +228,7 @@
                     autocomplete="off"
                     spellcheck="false"
                 >
-                <kbd class="cmd-esc">ESC</kbd>
+                <button type="button" class="cmd-esc" id="cmd-close" aria-label="Close search">ESC</button>
             </div>
             <div class="cmd-results" id="cmd-results" role="listbox"></div>
             <div class="cmd-footer">

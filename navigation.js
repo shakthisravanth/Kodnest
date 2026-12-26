@@ -167,6 +167,7 @@ export function initializeNavigation(pageData, videoLinks) {
     const cmdOverlay = document.getElementById('cmd-overlay');
     const cmdBackdrop = document.getElementById('cmd-backdrop');
     const cmdTrigger = document.getElementById('cmd-trigger');
+    const cmdClose = document.getElementById('cmd-close');
     const cmdInput = document.getElementById('cmd-input');
     const cmdResults = document.getElementById('cmd-results');
 
@@ -190,6 +191,11 @@ export function initializeNavigation(pageData, videoLinks) {
                 activeCategory = btn.dataset.category;
                 renderFilterTabs();
                 renderCards();
+                const activeTab = filterTabsEl.querySelector('.filter-tab.active');
+                if (activeTab && filterTabsEl.scrollWidth > filterTabsEl.clientWidth) {
+                    const offset = activeTab.offsetLeft - (filterTabsEl.clientWidth - activeTab.offsetWidth) / 2;
+                    filterTabsEl.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+                }
             });
         });
     }
@@ -279,7 +285,12 @@ export function initializeNavigation(pageData, videoLinks) {
                 const visible = entries.find((entry) => entry.isIntersecting);
                 if (!visible) return;
                 tocList.querySelectorAll('.toc-link').forEach((l) => {
-                    l.classList.toggle('active', l.dataset.tocId === visible.target.id);
+                    const isActive = l.dataset.tocId === visible.target.id;
+                    l.classList.toggle('active', isActive);
+                    if (isActive && tocList.scrollWidth > tocList.clientWidth) {
+                        const offset = l.offsetLeft - (tocList.clientWidth - l.offsetWidth) / 2;
+                        tocList.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
+                    }
                 });
             },
             { rootMargin: '-90px 0px -65% 0px', threshold: 0 }
@@ -494,6 +505,7 @@ export function initializeNavigation(pageData, videoLinks) {
 
     function openCmdPalette() {
         cmdOverlay.classList.remove('hidden');
+        document.body.classList.add('modal-open');
         cmdInput.value = '';
         cmdSelectedIdx = 0;
         renderCmdResults();
@@ -502,6 +514,7 @@ export function initializeNavigation(pageData, videoLinks) {
 
     function closeCmdPalette() {
         cmdOverlay.classList.add('hidden');
+        document.body.classList.remove('modal-open');
     }
 
     /* -------------------- Scroll Effects -------------------- */
@@ -538,6 +551,7 @@ export function initializeNavigation(pageData, videoLinks) {
     // Command palette events
     cmdTrigger.addEventListener('click', openCmdPalette);
     cmdBackdrop.addEventListener('click', closeCmdPalette);
+    cmdClose?.addEventListener('click', closeCmdPalette);
     cmdInput.addEventListener('input', () => {
         cmdSelectedIdx = 0;
         renderCmdResults();
