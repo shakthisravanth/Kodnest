@@ -5,19 +5,27 @@
    ========================================================================== */
 
 :root {
+    color-scheme: light;
+
     --canvas: #FAFBF9;
     --surface: #FFFFFF;
     --surface-soft: #F3F3F0;
+    --surface-hover: #EAEAE5;
     --surface-dark: #141311;
 
     --ink: #211F1C;
     --ink-deep: #0B0B0A;
     --ink-muted: #5F5B53;
     --ink-subtle: #88837A;
+    --on-ink: #FFFFFF;
+    --ink-btn-hover: #2A2824;
+    --on-yellow: #0B0B0A;
 
     --primary-yellow: #A17A00; /* Accessible gold for inline script.js links */
     --brand-yellow: #FFDC04;
+    --brand-yellow-hover: #FFE438;
     --brand-yellow-soft: rgba(255, 220, 4, 0.16);
+    --yellow-underline: #FFDC04;
 
     /* Subtle category dots pulled from kodnest.com palette */
     --accent-learning: #397EB7;
@@ -25,12 +33,27 @@
     --accent-career: #48914B;
     --accent-workspace: #A67C00;
 
+    --header-bg: rgba(250, 251, 249, 0.85);
+    --header-bg-scrolled: rgba(250, 251, 249, 0.94);
+    --dot-color: rgba(33, 31, 28, 0.1);
+    --backdrop-overlay: rgba(11, 11, 10, 0.45);
+
+    --contrast-bg: #141311;
+    --contrast-fg: #FFFFFF;
+    --contrast-muted: rgba(255, 255, 255, 0.68);
+    --contrast-border: transparent;
+
     --border: rgba(33, 31, 28, 0.1);
+    --border-subtle: rgba(33, 31, 28, 0.07);
     --border-strong: rgba(33, 31, 28, 0.18);
+    --border-hover: rgba(33, 31, 28, 0.28);
     --shadow-ring: 0 0 0 1px rgba(33, 31, 28, 0.08);
     --shadow-card: var(--shadow-ring), 0 1px 2px rgba(0, 0, 0, 0.03);
     --shadow-card-hover: 0 0 0 1px rgba(33, 31, 28, 0.18), 0 14px 32px -14px rgba(33, 31, 28, 0.13);
     --shadow-float: 0 24px 60px -16px rgba(11, 11, 10, 0.24), 0 0 0 1px rgba(33, 31, 28, 0.1);
+    --shadow-btn-ink: 0 8px 20px -8px rgba(11, 11, 10, 0.32);
+    --shadow-active-tab: 0 2px 8px rgba(11, 11, 10, 0.14);
+    --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
 
     --radius-sm: 8px;
     --radius-md: 14px;
@@ -45,6 +68,75 @@
     --gutter: clamp(16px, 4vw, 48px);
     --header-h: 64px;
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --canvas: #0F0E0C;
+    --surface: #191815;
+    --surface-soft: #23211D;
+    --surface-hover: #2E2C27;
+    --surface-dark: #090908;
+
+    --ink: #EAE6DE;
+    --ink-deep: #FAF8F4;
+    --ink-muted: #B5AEA1;
+    --ink-subtle: #958E82;
+    --on-ink: #11100E;
+    --ink-btn-hover: #E5E1D8;
+    --on-yellow: #0B0B0A;
+
+    --primary-yellow: #FFDC04;
+    --brand-yellow: #FFDC04;
+    --brand-yellow-hover: #FFE438;
+    --brand-yellow-soft: rgba(255, 220, 4, 0.14);
+    --yellow-underline: rgba(255, 220, 4, 0.4);
+
+    --accent-learning: #5DA3DF;
+    --accent-practice: #EB7365;
+    --accent-career: #63B867;
+    --accent-workspace: #E6BE36;
+
+    --header-bg: rgba(15, 14, 12, 0.82);
+    --header-bg-scrolled: rgba(15, 14, 12, 0.94);
+    --dot-color: rgba(250, 248, 244, 0.08);
+    --backdrop-overlay: rgba(0, 0, 0, 0.68);
+
+    --contrast-bg: #1F1D18;
+    --contrast-fg: #FAF8F4;
+    --contrast-muted: rgba(250, 248, 244, 0.72);
+    --contrast-border: rgba(250, 248, 244, 0.12);
+
+    --border: rgba(250, 248, 244, 0.11);
+    --border-subtle: rgba(250, 248, 244, 0.08);
+    --border-strong: rgba(250, 248, 244, 0.2);
+    --border-hover: rgba(250, 248, 244, 0.34);
+    --shadow-ring: 0 0 0 1px rgba(250, 248, 244, 0.09);
+    --shadow-card: var(--shadow-ring), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-card-hover: 0 0 0 1px rgba(250, 248, 244, 0.22), 0 16px 36px -14px rgba(0, 0, 0, 0.58);
+    --shadow-float: 0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(250, 248, 244, 0.14);
+    --shadow-btn-ink: 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+    --shadow-active-tab: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* Smooth transitions only while actively toggling themes */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .site-header,
+html.theme-transitioning .site-footer,
+html.theme-transitioning .card,
+html.theme-transitioning .content-area,
+html.theme-transitioning .sidebar-card,
+html.theme-transitioning .stepper-card,
+html.theme-transitioning .contrast-band,
+html.theme-transitioning .cmd-modal,
+html.theme-transitioning .filter-tabs,
+html.theme-transitioning .btn-pill,
+html.theme-transitioning .cmd-trigger,
+html.theme-transitioning .theme-toggle {
+    transition: background-color 0.22s var(--ease), color 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease) !important;
 }
 
 *,
@@ -177,12 +269,12 @@ kbd {
 
 .btn-ink {
     background: var(--ink-deep);
-    color: #FFFFFF;
+    color: var(--on-ink);
 }
 
 .btn-ink:hover {
-    background: #2A2824;
-    box-shadow: 0 8px 20px -8px rgba(11, 11, 10, 0.32);
+    background: var(--ink-btn-hover);
+    box-shadow: var(--shadow-btn-ink);
 }
 
 .btn-ink:hover .lucide-arrow-up-right {
@@ -201,17 +293,17 @@ kbd {
 
 .btn-paper:hover {
     background: var(--surface-soft);
-    border-color: rgba(33, 31, 28, 0.28);
+    border-color: var(--border-hover);
 }
 
 .btn-yellow {
     background: var(--brand-yellow);
-    color: var(--ink-deep);
+    color: var(--on-yellow);
     font-weight: 600;
 }
 
 .btn-yellow:hover {
-    background: #FFE438;
+    background: var(--brand-yellow-hover);
     box-shadow: 0 10px 24px -8px rgba(255, 220, 4, 0.4);
 }
 
@@ -223,7 +315,7 @@ kbd {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(250, 251, 249, 0.85);
+    background: var(--header-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
@@ -231,7 +323,7 @@ kbd {
 }
 
 .site-header.scrolled {
-    background: rgba(250, 251, 249, 0.94);
+    background: var(--header-bg-scrolled);
     border-bottom-color: var(--border);
 }
 
@@ -260,12 +352,101 @@ kbd {
     display: block;
 }
 
+/* Light/dark logo swap keeps yellow icon & crisp wordmark in both themes */
+.logo-light {
+    display: block;
+}
+
+.logo-dark {
+    display: none;
+}
+
+[data-theme="dark"] .logo-light {
+    display: none;
+}
+
+[data-theme="dark"] .logo-dark {
+    display: inline-flex;
+}
+
+.site-logo-dark {
+    align-items: center;
+    gap: 8px;
+    line-height: 1;
+}
+
+.logo-mark {
+    width: 26px;
+    height: 26px;
+    display: block;
+    flex-shrink: 0;
+}
+
+.logo-wordmark {
+    font-size: 21px;
+    color: var(--ink-deep);
+    letter-spacing: -0.025em;
+}
+
 .site-nav-actions {
     display: flex;
     align-items: center;
     gap: clamp(8px, 1.5vw, 10px);
     min-width: 0;
     flex-shrink: 0;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.theme-toggle svg {
+    width: 15px;
+    height: 15px;
+}
+
+.theme-toggle:hover {
+    color: var(--ink-deep);
+    border-color: var(--border-strong);
+    background: var(--surface-soft);
+    box-shadow: var(--shadow-subtle);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--ink-deep);
+    outline-offset: 2px;
+}
+
+.theme-icon-sun {
+    display: none;
+}
+
+.theme-icon-moon {
+    display: block;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+    display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+    display: none;
 }
 
 .cmd-trigger {
@@ -292,7 +473,7 @@ kbd {
 .cmd-trigger:hover {
     color: var(--ink-deep);
     border-color: var(--border-strong);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--shadow-subtle);
 }
 
 .cmd-kbd {
@@ -332,7 +513,7 @@ kbd {
 .hero-backdrop {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(33, 31, 28, 0.1) 1px, transparent 1px);
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
     background-size: 26px 26px;
     mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, #000 30%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 42%, #000 30%, transparent 100%);
@@ -390,7 +571,7 @@ kbd {
     right: 0;
     bottom: 0.06em;
     height: 0.14em;
-    background: var(--brand-yellow);
+    background: var(--yellow-underline);
     z-index: -1;
     border-radius: 2px;
 }
@@ -489,8 +670,8 @@ kbd {
 
 .filter-tab.active {
     background: var(--ink-deep);
-    color: #FFFFFF;
-    box-shadow: 0 2px 8px rgba(11, 11, 10, 0.14);
+    color: var(--on-ink);
+    box-shadow: var(--shadow-active-tab);
 }
 
 /* ==========================================================================
@@ -566,7 +747,7 @@ kbd {
 .card:hover .card-icon {
     background: var(--brand-yellow);
     border-color: var(--brand-yellow);
-    color: var(--ink-deep);
+    color: var(--on-yellow);
 }
 
 .card-cat {
@@ -607,7 +788,7 @@ kbd {
     align-items: center;
     justify-content: space-between;
     padding-top: 12px;
-    border-top: 1px solid rgba(33, 31, 28, 0.06);
+    border-top: 1px solid var(--border-subtle);
 }
 
 .card-cta-label {
@@ -640,7 +821,7 @@ kbd {
 
 .card:hover .card-arrow {
     background: var(--ink-deep);
-    color: #FFFFFF;
+    color: var(--on-ink);
     transform: translateX(3px);
 }
 
@@ -674,8 +855,9 @@ kbd {
     margin-top: clamp(40px, 6vw, 56px);
     padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 48px);
     border-radius: var(--radius-lg);
-    background: var(--surface-dark);
-    color: #FFFFFF;
+    background: var(--contrast-bg);
+    border: 1px solid var(--contrast-border);
+    color: var(--contrast-fg);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -709,7 +891,7 @@ kbd {
 .contrast-desc {
     font-size: 14.5px;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.68);
+    color: var(--contrast-muted);
 }
 
 /* ==========================================================================
@@ -772,7 +954,7 @@ kbd {
     height: 54px;
     border-radius: 14px;
     background: var(--brand-yellow);
-    color: var(--ink-deep);
+    color: var(--on-yellow);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -863,8 +1045,8 @@ kbd {
     margin-bottom: 24px;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    background: #141311;
-    box-shadow: 0 20px 44px -18px rgba(11, 11, 10, 0.25), var(--shadow-ring);
+    background: var(--surface-dark);
+    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.35), var(--shadow-ring);
     cursor: pointer;
     aspect-ratio: 16 / 9;
 }
@@ -917,7 +1099,7 @@ kbd {
     height: 74px;
     border-radius: 50%;
     background: var(--brand-yellow);
-    color: var(--ink-deep);
+    color: var(--on-yellow);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1105,7 +1287,7 @@ kbd {
     width: 7px;
     height: 7px;
     background-color: var(--brand-yellow);
-    border: 1px solid rgba(33, 31, 28, 0.2);
+    border: 1px solid var(--border-strong);
     border-radius: 50%;
 }
 
@@ -1116,7 +1298,7 @@ kbd {
 
 .welcome-section hr {
     border: none;
-    border-top: 1px solid rgba(33, 31, 28, 0.08);
+    border-top: 1px solid var(--border-subtle);
     margin: 28px 0;
 }
 
@@ -1337,7 +1519,7 @@ kbd {
 
 .footer-bottom {
     padding-top: 22px;
-    border-top: 1px solid rgba(33, 31, 28, 0.08);
+    border-top: 1px solid var(--border-subtle);
     font-size: 13px;
     color: var(--ink-muted);
     overflow-wrap: break-word;
@@ -1360,7 +1542,7 @@ kbd {
 .cmd-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(11, 11, 10, 0.45);
+    background: var(--backdrop-overlay);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
 }
@@ -1425,7 +1607,7 @@ kbd {
 
 .cmd-esc:hover {
     color: var(--ink-deep);
-    background: #EAEAE5;
+    background: var(--surface-hover);
 }
 
 .cmd-results {
@@ -1461,7 +1643,7 @@ kbd {
 .cmd-item.selected .cmd-item-icon {
     background: var(--brand-yellow);
     border-color: var(--brand-yellow);
-    color: var(--ink-deep);
+    color: var(--on-yellow);
 }
 
 .cmd-item-icon {
@@ -1648,6 +1830,15 @@ kbd {
 
     .site-logo {
         height: 23px;
+    }
+
+    .logo-mark {
+        width: 23px;
+        height: 23px;
+    }
+
+    .logo-wordmark {
+        font-size: 19px;
     }
 
     .cmd-trigger-text,
@@ -1840,9 +2031,33 @@ kbd {
         height: 20px;
     }
 
+    .logo-mark {
+        width: 21px;
+        height: 21px;
+    }
+
+    .logo-wordmark {
+        font-size: 17.5px;
+    }
+
+    .site-nav-actions {
+        gap: 6px;
+    }
+
+    .cmd-trigger,
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+    }
+
     .nav-cta {
-        padding: 0 11px;
-        font-size: 12px;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+    }
+
+    .nav-cta-label {
+        display: none;
     }
 
     .sub-topbar {

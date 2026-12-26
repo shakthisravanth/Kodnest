@@ -163,6 +163,75 @@ export function initializeNavigation(pageData, videoLinks) {
     const cardsGridEl = document.getElementById('cards-grid');
     const readProgress = document.getElementById('read-progress');
 
+    // Theme toggle refs
+    const THEME_STORAGE_KEY = 'kodnest-theme';
+    const themeToggle = document.getElementById('theme-toggle');
+    const metaThemeColor = document.getElementById('meta-theme-color');
+    const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    let themeTransitionTimer = null;
+
+    function getSavedTheme() {
+        try {
+            const value = localStorage.getItem(THEME_STORAGE_KEY);
+            return value === 'dark' || value === 'light' ? value : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function applyTheme(theme, options = {}) {
+        const { persist = false, animate = false } = options;
+        const resolved = theme === 'dark' ? 'dark' : 'light';
+
+        if (animate) {
+            document.documentElement.classList.add('theme-transitioning');
+            clearTimeout(themeTransitionTimer);
+            themeTransitionTimer = setTimeout(() => {
+                document.documentElement.classList.remove('theme-transitioning');
+            }, 260);
+        }
+
+        document.documentElement.setAttribute('data-theme', resolved);
+
+        if (metaThemeColor) {
+            metaThemeColor.setAttribute('content', resolved === 'dark' ? '#0F0E0C' : '#FAFBF9');
+        }
+
+        if (themeToggle) {
+            const isDark = resolved === 'dark';
+            const nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+            themeToggle.setAttribute('aria-label', nextLabel);
+            themeToggle.setAttribute('aria-pressed', String(isDark));
+            themeToggle.setAttribute('title', nextLabel);
+        }
+
+        if (persist) {
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, resolved);
+            } catch {
+                // Ignore storage errors in restricted contexts
+            }
+        }
+    }
+
+    // Sync initial button accessibility state with theme set in <head>
+    const initialTheme = document.documentElement.getAttribute('data-theme') ||
+        getSavedTheme() ||
+        (themeMedia?.matches ? 'dark' : 'light');
+    applyTheme(initialTheme, { persist: false, animate: false });
+
+    themeToggle?.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark', { persist: true, animate: true });
+    });
+
+    // Follow OS theme changes when user has not saved an explicit choice
+    themeMedia?.addEventListener?.('change', (e) => {
+        if (!getSavedTheme()) {
+            applyTheme(e.matches ? 'dark' : 'light', { persist: false, animate: true });
+        }
+    });
+
     // Command palette refs
     const cmdOverlay = document.getElementById('cmd-overlay');
     const cmdBackdrop = document.getElementById('cmd-backdrop');

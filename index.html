@@ -4,9 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FAFBF9" id="meta-theme-color">
     <title>KodNest — Application Features Guide</title>
     <meta name="description" content="Explore every feature inside the KodNest learning platform with step-by-step guides and video walkthroughs.">
     <link rel="icon" type="image/png" href="kodnest-favicon.png">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('kodnest-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = (saved === 'dark' || saved === 'light') ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+                var meta = document.getElementById('meta-theme-color');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F0E0C' : '#FAFBF9');
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -24,7 +39,11 @@
     <header class="site-header" id="site-header">
         <nav class="site-nav" aria-label="KodNest navigation">
             <a href="#top" class="site-brand" id="brand-home" aria-label="KodNest Features Home">
-                <img src="kodnest-logo.webp" alt="KodNest" width="415" height="96" class="site-logo">
+                <img src="kodnest-logo.webp" alt="KodNest" width="415" height="96" class="site-logo logo-light">
+                <span class="site-logo-dark logo-dark" aria-hidden="true">
+                    <img src="kodnest-favicon.png" alt="" width="28" height="28" class="logo-mark">
+                    <span class="kn-wordmark logo-wordmark">Kod<em>Nest</em></span>
+                </span>
             </a>
 
             <div class="site-nav-actions">
@@ -32,6 +51,10 @@
                     <i data-lucide="search" aria-hidden="true"></i>
                     <span class="cmd-trigger-text">Search features</span>
                     <kbd class="cmd-kbd">⌘K</kbd>
+                </button>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle theme">
+                    <i data-lucide="moon" class="theme-icon-moon" aria-hidden="true"></i>
+                    <i data-lucide="sun" class="theme-icon-sun" aria-hidden="true"></i>
                 </button>
                 <a href="https://app.kodnest.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-ink nav-cta" aria-label="Open KodNest App">
                     <span class="nav-cta-label">Open App</span>
@@ -167,7 +190,11 @@
             <div class="footer-top">
                 <div class="footer-brand-col">
                     <a href="#top" class="footer-logo-link" id="footer-home" aria-label="KodNest home">
-                        <img src="kodnest-logo.webp" alt="KodNest" width="415" height="96" class="footer-logo">
+                        <img src="kodnest-logo.webp" alt="KodNest" width="415" height="96" class="footer-logo logo-light">
+                        <span class="site-logo-dark logo-dark" aria-hidden="true">
+                            <img src="kodnest-favicon.png" alt="" width="28" height="28" class="logo-mark">
+                            <span class="kn-wordmark logo-wordmark">Kod<em>Nest</em></span>
+                        </span>
                     </a>
                     <p class="footer-tagline">
                         A Career Outcome Engine. Learn deeply, build real projects, and land your first tech role with confidence.
